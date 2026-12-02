@@ -24,6 +24,7 @@ export type Database = {
           title: string
           zone_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string[]
@@ -66,15 +67,16 @@ export type Database = {
           precautions: string[]
           publicly_visible: boolean
           severity_score: number
-          sources: Json
+          sources: NonNullable<Json>
           state: string
           summary: string
-          top_signals: Json
+          top_signals: NonNullable<Json>
           trend: string
           trend_pct: number
           updated_at: string
           weekly: number[]
         }
+        ComputedFields: never
         Insert: {
           anomaly_flag?: string | null
           created_at?: string
@@ -88,10 +90,10 @@ export type Database = {
           precautions?: string[]
           publicly_visible?: boolean
           severity_score?: number
-          sources?: Json
+          sources?: NonNullable<Json>
           state?: string
           summary?: string
-          top_signals?: Json
+          top_signals?: NonNullable<Json>
           trend?: string
           trend_pct?: number
           updated_at?: string
@@ -110,10 +112,10 @@ export type Database = {
           precautions?: string[]
           publicly_visible?: boolean
           severity_score?: number
-          sources?: Json
+          sources?: NonNullable<Json>
           state?: string
           summary?: string
-          top_signals?: Json
+          top_signals?: NonNullable<Json>
           trend?: string
           trend_pct?: number
           updated_at?: string
