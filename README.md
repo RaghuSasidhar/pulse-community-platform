@@ -1,26 +1,38 @@
-# Frontend Showcase
+# Pulse | Community Health Signal Dashboard
 
-implement frontend only. add all pages too and use the given color pallete. for now we will use dummy authentication
+Pulse is an exploratory community-health reporting platform that organizes area-level signals into geographic visualizations, trends and plain-language summaries. It is designed to demonstrate how multiple community roles could contribute to public-health situational awareness.
 
-This project was built with [Lovable](https://lovable.dev).
+**Demo:** https://pulse-community-platform.lovable.app
 
-**Live app**: https://pulse-community-platform.lovable.app
+## Implemented features
 
-## Build with Lovable
+- Area dashboard and map with severity markers, reported signals and trend charts.
+- Separate reporting routes for citizens, doctors, laboratories, pharmacies and volunteers; account/role flows and a report-history interface.
+- Supabase-backed zone/report storage; server functions for reading zone records and submitting reports with input validation; database triggers and row-level policies in migrations.
+- English/Telugu structured zone summaries via a server-side Lovable AI gateway with Zod schema validation, including uncertainty language and precaution suggestions.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b8ed1cdd-af0b-41d1-abd8-f1dd27deb61d).
+## Architecture
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+| Layer | Technology |
+| --- | --- |
+| Application | React, TypeScript, TanStack Router/Start, Vite |
+| UI and visuals | Tailwind, Radix UI, Recharts, Leaflet |
+| Data | Supabase/PostgreSQL, migrations and Drizzle schema |
+| AI | AI SDK, Lovable gateway, Zod structured output |
 
-## Development
+`src/routes/` contains role and area views; `src/lib/pulse-data.functions.ts` handles zone/report operations; `zone-summary.functions.ts` generates structured summaries; `supabase/migrations/` and `drizzle/` track data schema and policies.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local development
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+git clone https://github.com/RaghuSasidhar/pulse-community-platform.git
+cd pulse-community-platform
+bun install
+bun run dev
 ```
+
+For connected features, configure your own Supabase development project and apply the repository's migrations. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, corresponding server variables, and a server-only `LOVABLE_API_KEY` where required. Never commit service credentials. `bun run build` creates the application build.
+
+## Current scope and limitations
+
+Pulse is a prototype, not a certified public-health surveillance or diagnosis system. Area visibility, report aggregation and role flows are demonstrable, but the current public-area read policy is not a guarantee of individual report confidentiality or production-grade role enforcement. Use synthetic data only until privacy, authorization, abuse prevention and clinical/public-health validation are completed. AI-generated summaries are not confirmed outbreak findings.
